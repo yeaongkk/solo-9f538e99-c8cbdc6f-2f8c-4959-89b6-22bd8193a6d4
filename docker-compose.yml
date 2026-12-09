@@ -1,0 +1,20 @@
+services:
+  gsb-tracer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gsb-tracer:local
+    container_name: gsb-tracer
+    ports:
+      - "8080:8080"
+    environment:
+      - GSB_PORT=8080
+    # 单核运行，验证 0.5 s 预算
+    cpus: "1.0"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

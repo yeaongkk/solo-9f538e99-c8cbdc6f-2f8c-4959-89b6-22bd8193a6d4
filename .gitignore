@@ -1,0 +1,8 @@
+build/
+*.o
+*.a
+*.so
+gsb_cli
+gsb_server
+gsb_tests
+node_modules/

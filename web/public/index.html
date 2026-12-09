@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>往返冲洗示踪台架</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>往返冲洗示踪台架</h1>
+  <p class="lead">
+    一维对流-弥散求解：初始示踪液段先随 1 m/s 右向流被冲入右桶，
+    收足目标质量即刻换向，再以 1 m/s 左向流收集到左桶。
+    进水端净通量为零，出口无弥散通量；浓度保持非负。
+  </p>
+
+  <section class="card">
+    <h2>输入参数</h2>
+    <form id="form">
+      <div class="grid">
+        <label>液段左端位置（m）
+          <input id="segmentLeft" type="number" step="any" value="0.6">
+        </label>
+        <label>液段右端位置（m）
+          <input id="segmentRight" type="number" step="any" value="0.9">
+        </label>
+        <label>轴向弥散系数（m²/s，0～0.05）
+          <input id="dispersion" type="number" step="any" value="0.01">
+        </label>
+        <label>右桶目标质量（mg）
+          <input id="targetRightMass" type="number" step="any" value="0.1">
+        </label>
+        <label>收集结束时刻（s）
+          <input id="endTime" type="number" step="any" value="1.1">
+        </label>
+        <label>控制体数（数值分辨率）
+          <input id="cells" type="number" step="1" min="100" max="2000" value="600">
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">计算</button>
+        <button type="button" id="reset" class="secondary">恢复示例</button>
+      </div>
+    </form>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section class="card" id="resultsCard" hidden>
+    <h2>结果</h2>
+    <div class="stats">
+      <div class="stat">
+        <span class="label">换向时刻</span>
+        <span class="value" id="switchTime">-</span>
+        <span class="unit">s</span>
+        <span class="note" id="switchNote"></span>
+      </div>
+      <div class="stat">
+        <span class="label">右桶收集量</span>
+        <span class="value" id="rightMass">-</span>
+        <span class="unit">mg</span>
+      </div>
+      <div class="stat">
+        <span class="label">左桶收集量</span>
+        <span class="value" id="leftMass">-</span>
+        <span class="unit">mg</span>
+      </div>
+      <div class="stat">
+        <span class="label">管内余量</span>
+        <span class="value" id="pipeMass">-</span>
+        <span class="unit">mg</span>
+      </div>
+    </div>
+    <p id="notSwitched" class="warning" hidden>未到目标：本算例在收集结束前未发生换向。</p>
+
+    <h3>质量收支</h3>
+    <table class="balance">
+      <tbody>
+        <tr><td>初始总质量</td><td id="initialMass">-</td></tr>
+        <tr><td>换向时收支误差</td><td id="errSwitch">-</td></tr>
+        <tr><td>结束时收支误差</td><td id="errEnd">-</td></tr>
+        <tr><td>全过程最小浓度</td><td id="minC">-</td></tr>
+      </tbody>
+    </table>
+
+    <p id="metrics" class="metrics"></p>
+  </section>
+
+  <section class="card" id="chartCard" hidden>
+    <h2>收集过程</h2>
+    <p class="muted">横轴为时间（s），纵轴为累计收集质量（mg）。竖线为换向时刻。</p>
+    <canvas id="chart" width="900" height="320"></canvas>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
